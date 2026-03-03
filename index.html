@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Справа №47 — Аудиторське розслідування</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Oswald:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #1a1208;
+        --paper: #f5f0e8;
+        --aged: #e8dfc8;
+        --red: #c0392b;
+        --gold: #b8860b;
+        --stamp-red: rgba(192, 57, 43, 0.85);
+        --correct: #1a6b3a;
+        --wrong: #c0392b;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: #2c2416;
+        font-family: "Courier Prime", monospace;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 30px 16px 60px;
+        background-image:
+          repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 40px,
+            rgba(0, 0, 0, 0.03) 40px,
+            rgba(0, 0, 0, 0.03) 41px
+          ),
+          repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 40px,
+            rgba(0, 0, 0, 0.02) 40px,
+            rgba(0, 0, 0, 0.02) 41px
+          );
+      }
+
+      .folder {
+        background: #8b6914;
+        width: 100%;
+        max-width: 780px;
+        border-radius: 4px 4px 0 0;
+        padding: 12px 24px 0;
+        position: relative;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      }
+
+      .folder-tab {
+        background: #7a5c10;
+        display: inline-block;
+        padding: 6px 24px;
+        border-radius: 4px 4px 0 0;
+        font-family: "Oswald", sans-serif;
+        font-size: 11px;
+        letter-spacing: 3px;
+        color: #f5e6c0;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+
+      .paper {
+        background: var(--paper);
+        padding: 40px 48px;
+        position: relative;
+        box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.08);
+        border-top: 3px solid #d4c9a8;
+      }
+
+      .paper::before {
+        content: "";
+        position: absolute;
+        left: 72px;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: rgba(255, 100, 100, 0.3);
+      }
+
+      .paper::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+        pointer-events: none;
+        opacity: 0.4;
+      }
+
+      .case-header {
+        text-align: center;
+        border-bottom: 2px solid var(--ink);
+        padding-bottom: 20px;
+        margin-bottom: 28px;
+        position: relative;
+      }
+
+      .case-number {
+        font-family: "Oswald", sans-serif;
+        font-size: 11px;
+        letter-spacing: 4px;
+        color: var(--gold);
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+
+      .case-title {
+        font-family: "Oswald", sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1.1;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .case-subtitle {
+        font-size: 13px;
+        color: #6b5a3e;
+        margin-top: 6px;
+        font-style: italic;
+      }
+
+      .confidential-stamp {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        border: 3px solid var(--stamp-red);
+        color: var(--stamp-red);
+        font-family: "Oswald", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        padding: 4px 10px;
+        transform: rotate(12deg);
+        text-transform: uppercase;
+        opacity: 0.8;
+      }
+
+      .briefing {
+        background: var(--aged);
+        border-left: 4px solid var(--gold);
+        padding: 16px 20px;
+        margin-bottom: 30px;
+        font-size: 13.5px;
+        line-height: 1.8;
+        color: #3d2e1a;
+        position: relative;
+      }
+
+      .briefing-label {
+        font-family: "Oswald", sans-serif;
+        font-size: 10px;
+        letter-spacing: 3px;
+        color: var(--gold);
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        display: block;
+      }
+
+      .progress-bar-wrap {
+        background: #d4c9a8;
+        height: 6px;
+        border-radius: 3px;
+        margin-bottom: 30px;
+        overflow: hidden;
+      }
+
+      .progress-bar {
+        height: 100%;
+        background: var(--gold);
+        border-radius: 3px;
+        transition: width 0.6s ease;
+        width: 0%;
+      }
+
+      .progress-label {
+        font-family: "Oswald", sans-serif;
+        font-size: 11px;
+        letter-spacing: 2px;
+        color: #8a7050;
+        text-transform: uppercase;
+        text-align: right;
+        margin-top: -24px;
+        margin-bottom: 20px;
+      }
+
+      /* Questions */
+      .question-block {
+        display: none;
+        animation: fadeSlide 0.4s ease;
+      }
+
+      .question-block.active {
+        display: block;
+      }
+
+      @keyframes fadeSlide {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .q-number {
+        font-family: "Oswald", sans-serif;
+        font-size: 10px;
+        letter-spacing: 3px;
+        color: #8a7050;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+
+      .q-text {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1.5;
+        margin-bottom: 6px;
+      }
+
+      .q-context {
+        font-size: 12.5px;
+        color: #6b5a3e;
+        font-style: italic;
+        margin-bottom: 20px;
+        padding: 10px 14px;
+        background: rgba(184, 134, 11, 0.08);
+        border-left: 3px solid rgba(184, 134, 11, 0.4);
+        line-height: 1.6;
+      }
+
+      .options {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .option {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px 16px;
+        border: 1.5px solid #c8b98a;
+        background: white;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-size: 13.5px;
+        color: var(--ink);
+        line-height: 1.5;
+        text-align: left;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .option:hover:not(:disabled) {
+        border-color: var(--gold);
+        background: #fffdf5;
+        transform: translateX(4px);
+      }
+
+      .option-letter {
+        font-family: "Oswald", sans-serif;
+        font-weight: 700;
+        font-size: 13px;
+        color: var(--gold);
+        min-width: 20px;
+        margin-top: 1px;
+      }
+
+      .option.correct {
+        border-color: var(--correct);
+        background: rgba(26, 107, 58, 0.08);
+      }
+
+      .option.correct .option-letter {
+        color: var(--correct);
+      }
+
+      .option.wrong {
+        border-color: var(--wrong);
+        background: rgba(192, 57, 43, 0.07);
+        text-decoration: line-through;
+        opacity: 0.7;
+      }
+
+      .option:disabled {
+        cursor: default;
+      }
+
+      .explanation {
+        display: none;
+        margin-top: 16px;
+        padding: 14px 18px;
+        background: #f0ebd8;
+        border: 1px dashed #b8a078;
+        font-size: 13px;
+        color: #3d2e1a;
+        line-height: 1.7;
+      }
+
+      .explanation.show {
+        display: block;
+        animation: fadeSlide 0.3s ease;
+      }
+
+      .explanation strong {
+        font-family: "Oswald", sans-serif;
+        letter-spacing: 1px;
+        color: var(--ink);
+      }
+
+      .next-btn {
+        display: none;
+        margin-top: 20px;
+        background: var(--ink);
+        color: var(--paper);
+        border: none;
+        padding: 12px 32px;
+        font-family: "Oswald", sans-serif;
+        font-size: 13px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .next-btn:hover {
+        background: var(--gold);
+        color: var(--ink);
+      }
+      .next-btn.show {
+        display: inline-block;
+      }
+
+      /* Results */
+      .results {
+        display: none;
+        text-align: center;
+        padding: 20px 0;
+        animation: fadeSlide 0.5s ease;
+      }
+
+      .results.show {
+        display: block;
+      }
+
+      .verdict-stamp {
+        font-family: "Oswald", sans-serif;
+        font-size: 36px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        border: 5px solid;
+        display: inline-block;
+        padding: 12px 28px;
+        transform: rotate(-3deg);
+        margin-bottom: 24px;
+      }
+
+      .verdict-stamp.excellent {
+        border-color: var(--correct);
+        color: var(--correct);
+      }
+      .verdict-stamp.good {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+      .verdict-stamp.tryagain {
+        border-color: var(--wrong);
+        color: var(--wrong);
+      }
+
+      .score-line {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--ink);
+        margin-bottom: 8px;
+      }
+
+      .score-desc {
+        font-size: 14px;
+        color: #6b5a3e;
+        font-style: italic;
+        margin-bottom: 24px;
+        line-height: 1.7;
+      }
+
+      .restart-btn {
+        background: none;
+        border: 2px solid var(--ink);
+        padding: 10px 28px;
+        font-family: "Oswald", sans-serif;
+        font-size: 13px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        cursor: pointer;
+        color: var(--ink);
+        transition: all 0.2s;
+      }
+
+      .restart-btn:hover {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .score-tracker {
+        display: flex;
+        gap: 6px;
+        justify-content: center;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+      }
+
+      .score-dot {
+        width: 28px;
+        height: 28px;
+        border: 2px solid #c8b98a;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Oswald", sans-serif;
+        font-size: 11px;
+        color: #c8b98a;
+        transition: all 0.3s;
+      }
+
+      .score-dot.answered-correct {
+        background: var(--correct);
+        border-color: var(--correct);
+        color: white;
+      }
+      .score-dot.answered-wrong {
+        background: var(--wrong);
+        border-color: var(--wrong);
+        color: white;
+      }
+
+      @media (max-width: 560px) {
+        .paper {
+          padding: 24px 20px 24px 24px;
+        }
+        .paper::before {
+          left: 44px;
+        }
+        .case-title {
+          font-size: 20px;
+        }
+        .q-text {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="folder">
+      <div class="folder-tab">📁 Справа відкрита — Аудиторський відділ</div>
+      <div class="paper">
+        <div class="case-header">
+          <div class="confidential-stamp">Конфіденційно</div>
+          <div class="case-number">
+            Справа № 47-АУД · Фінансове розслідування
+          </div>
+          <div class="case-title">Як аудитор викрив<br />крадіжку ₴10 млн</div>
+          <div class="case-subtitle">
+            Тест для майбутніх аудиторів · 8 запитань
+          </div>
+        </div>
+
+        <div class="briefing">
+          <span class="briefing-label">🗂 Вступний брифінг</span>
+          Директор торгової компанії «Меркурій» протягом трьох років виводив
+          гроші через підставні фірми. Загальна сума —
+          <strong>₴10 000 000</strong>. Зовнішній аудитор отримав замовлення
+          перевірити фінансову звітність. Твоє завдання — пройти шлях цього
+          розслідування та зрозуміти, як саме все було виявлено.
+        </div>
+
+        <div class="score-tracker" id="scoreDots"></div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="progress-label" id="progressLabel">Запитання 1 з 8</div>
+
+        <!-- QUESTIONS -->
+        <div id="quizContainer"></div>
+        <div class="results" id="results"></div>
+      </div>
+    </div>
+
+    <script>
+      const questions = [
+        {
+          q: "З чого починає аудитор при перевірці компанії?",
+          ctx: "Аудитор прийшов до «Меркурія» з портфелем документів. Першим ділом він попросив надати йому певні матеріали.",
+          options: [
+            "Одразу перевіряє касу та рахує готівку",
+            "Запитує фінансову звітність, банківські виписки та первинні документи",
+            "Розмовляє з працівниками про директора",
+            "Перевіряє склад і рахує товар",
+          ],
+          correct: 1,
+          explain:
+            "✅ Аудит починається з <strong>документальної перевірки</strong>: баланс, звіт про прибутки та збитки, банківські виписки, договори, накладні. Це «карта» фінансового стану компанії.",
+        },
+        {
+          q: "Аудитор помітив: компанія регулярно платить фірмі «Альфа-Трейд» по ₴200 000 на місяць. Що мало його насторожити?",
+          ctx: "У виписці банку — 24 однакові платежі за два роки. Отримувач — невелика фірма, зареєстрована пів року тому.",
+          options: [
+            "Нічого, це звичайна ділова операція",
+            "Фірма існує менше, ніж тривають платежі — це неможливо",
+            "Сума занадто кругла і фірма зареєстрована нещодавно, але платежі йдуть давно",
+            "Назва фірми схожа на підставну",
+          ],
+          correct: 2,
+          explain:
+            "✅ <strong>Червоний прапор:</strong> фірму зареєстровано 6 місяців тому, але платежі їй тривають вже 2 роки — <strong>хронологічна неможливість</strong>. Аудитор зобов'язаний перевірити всі дати реєстрації контрагентів.",
+        },
+        {
+          q: "Як аудитор перевірив, чи реально існує фірма «Альфа-Трейд»?",
+          ctx: "Директор запевняв: «Це надійний постачальник, ми з ними давно працюємо». Аудитор вирішив перевірити це самостійно.",
+          options: [
+            "Поїхав за адресою з реєстраційних документів",
+            "Зателефонував на номер у договорі",
+            "Перевірив в Єдиному державному реєстрі юридичних осіб та виїхав на юридичну адресу",
+            "Попросив директора надати контакти керівника фірми",
+          ],
+          correct: 2,
+          explain:
+            "✅ Аудитор перевіряє контрагентів через <strong>державні реєстри (ЄДР)</strong> — там видно дату реєстрації, власників, статутний капітал. Виїзд за адресою — стандартна процедура. За нею виявилось, що «офіс» — це порожній гараж.",
+        },
+        {
+          q: "В договорах з «Альфа-Трейд» зазначено «постачання консалтингових послуг». Чому це підозріло?",
+          ctx: "Компанія «Меркурій» займається продажем будматеріалів. Послуги оцінені по ₴200 000 на місяць без чіткого опису.",
+          options: [
+            "Консалтинг — дорога послуга, це нормально",
+            "Послуги нематеріальні, їх важко перевірити, немає конкретних результатів і звітів",
+            "Будівельна компанія не може замовляти консалтинг",
+            "Ціна занизька для таких послуг",
+          ],
+          correct: 1,
+          explain:
+            "✅ <strong>Фіктивні послуги</strong> — класична схема виведення грошей. Консалтинг, «маркетингові дослідження», «навчання персоналу» — все це нематеріально. Аудитор вимагає <strong>акти виконаних робіт, звіти, презентації</strong>. Якщо їх нема — послуга фіктивна.",
+        },
+        {
+          q: "Хто виявився власником «Альфа-Трейд» за даними реєстру?",
+          ctx: "Аудитор подав запит і отримав виписку з реєстру. Власником фірми виявилась... теща директора.",
+          options: [
+            "Це нормально — родичі теж можуть вести бізнес",
+            "Це конфлікт інтересів — директор фактично платив гроші компанії своєї родини",
+            "Це заборонено законом у будь-якому випадку",
+            "Аудитора це не стосується, лише податкова може перевіряти таке",
+          ],
+          correct: 1,
+          explain:
+            "✅ Це класичний <strong>конфлікт інтересів</strong>. Директор зобов'язаний повідомляти раду директорів або власників про будь-які ділові зв'язки з родичами. Прихований конфлікт інтересів — це шахрайство. Саме так виводяться мільйони «своїм» фірмам.",
+        },
+        {
+          q: "Директор каже: «Всі платежі були законно відображені в обліку». Чи може бути крадіжка 'легальною' за документами?",
+          ctx: "Головний бухгалтер підтвердив, що всі проводки зроблено правильно. Документи є. Директор впевнений, що нічого не порушив.",
+          options: [
+            "Ні, якщо є документи — все законно",
+            "Так — документи можуть бути підроблені або операція може бути реальна за формою, але шахрайська за суттю",
+            "Аудитор не має права ставити під сумнів документи",
+            "Тільки суд може вирішити, чи законна операція",
+          ],
+          correct: 1,
+          explain:
+            "✅ <strong>«Substance over form»</strong> — принцип аудиту: важлива економічна суть операції, а не лише її оформлення. Документи можуть бути ідеально складені, але операція — фіктивна. Аудитор оцінює реальність, а не тільки папери.",
+        },
+        {
+          q: "Яких доказів зібрав аудитор для підтвердження факту шахрайства?",
+          ctx: "Аудитор готує звіт. Йому потрібно задокументувати порушення так, щоб це стало підставою для судового розгляду.",
+          options: [
+            "Усних свідчень працівників",
+            "Тільки банківських виписок",
+            "Комплексу: хронологічні суперечності в документах, пов'язаність осіб через реєстр, відсутність результатів послуг, порівняльний аналіз цін ринку",
+            "Визнання директора",
+          ],
+          correct: 2,
+          explain:
+            "✅ Аудиторський звіт — це <strong>доказова база</strong>. Він включає: документальні суперечності, аналіз пов'язаних осіб, ринкові порівняння цін, хронологію. Один доказ — замало. Потрібна <strong>сукупність фактів</strong>, яка виключає випадковість.",
+        },
+        {
+          q: "Що відбувається після того, як аудитор виявив шахрайство?",
+          ctx: "Звіт готовий. Факти зафіксовано. Аудитор передає матеріали замовнику — раді акціонерів компанії «Меркурій».",
+          options: [
+            "Аудитор особисто арештовує директора",
+            "Аудитор мовчить — це комерційна таємниця",
+            "Аудитор передає звіт акціонерам/власникам, які можуть звернутись до суду та правоохоронних органів; за певних умов — повідомляє фінансову розвідку",
+            "Аудитор виправляє документи і проводки",
+          ],
+          correct: 2,
+          explain:
+            "✅ Аудитор <strong>не є слідчим</strong> і не має повноважень карати. Його роль — виявити, задокументувати і повідомити. Матеріали передаються власникам бізнесу, а за ознаками кримінального злочину — до <strong>Бюро економічної безпеки (БЕБ)</strong> або прокуратури. Директора притягнули до відповідальності.",
+        },
+      ];
+
+      let current = 0;
+      let score = 0;
+      const dots = [];
+
+      function init() {
+        const container = document.getElementById("quizContainer");
+        const dotsWrap = document.getElementById("scoreDots");
+
+        questions.forEach((q, i) => {
+          // Dot
+          const dot = document.createElement("div");
+          dot.className = "score-dot";
+          dot.textContent = i + 1;
+          dotsWrap.appendChild(dot);
+          dots.push(dot);
+
+          // Block
+          const block = document.createElement("div");
+          block.className = "question-block" + (i === 0 ? " active" : "");
+          block.id = "q" + i;
+
+          const opts = q.options
+            .map(
+              (o, j) => `
+      <button class="option" onclick="answer(${i}, ${j})">
+        <span class="option-letter">${String.fromCharCode(65 + j)}.</span>
+        <span>${o}</span>
+      </button>
+    `,
+            )
+            .join("");
+
+          block.innerHTML = `
+      <div class="q-number">Питання ${i + 1} з ${questions.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="q-context">${q.ctx}</div>
+      <div class="options">${opts}</div>
+      <div class="explanation" id="exp${i}">${q.explain}</div>
+      <button class="next-btn" id="next${i}" onclick="nextQuestion(${i})">${i < questions.length - 1 ? "Наступне питання →" : "Переглянути результати →"}</button>
+    `;
+          container.appendChild(block);
+        });
+
+        updateProgress();
+      }
+
+      function answer(qIdx, optIdx) {
+        const block = document.getElementById("q" + qIdx);
+        const options = block.querySelectorAll(".option");
+        const exp = document.getElementById("exp" + qIdx);
+        const nextBtn = document.getElementById("next" + qIdx);
+        const isCorrect = optIdx === questions[qIdx].correct;
+
+        options.forEach((btn) => (btn.disabled = true));
+        options[optIdx].classList.add(isCorrect ? "correct" : "wrong");
+        if (!isCorrect)
+          options[questions[qIdx].correct].classList.add("correct");
+
+        exp.classList.add("show");
+        nextBtn.classList.add("show");
+
+        if (isCorrect) {
+          score++;
+          dots[qIdx].classList.add("answered-correct");
+        } else {
+          dots[qIdx].classList.add("answered-wrong");
+        }
+      }
+
+      function nextQuestion(qIdx) {
+        document.getElementById("q" + qIdx).classList.remove("active");
+        if (qIdx + 1 < questions.length) {
+          current = qIdx + 1;
+          document.getElementById("q" + current).classList.add("active");
+          updateProgress();
+        } else {
+          showResults();
+        }
+      }
+
+      function updateProgress() {
+        const pct = (current / questions.length) * 100;
+        document.getElementById("progressBar").style.width = pct + "%";
+        document.getElementById("progressLabel").textContent =
+          `Запитання ${current + 1} з ${questions.length}`;
+      }
+
+      function showResults() {
+        document.getElementById("quizContainer").style.display = "none";
+        document.getElementById("progressLabel").textContent =
+          "Розслідування завершено";
+        document.getElementById("progressBar").style.width = "100%";
+
+        const resultsDiv = document.getElementById("results");
+        let verdict, verdictClass, desc;
+
+        if (score >= 7) {
+          verdict = "Справу розкрито!";
+          verdictClass = "excellent";
+          desc = `Ти впорався як справжній аудитор. ${score} з ${questions.length} правильних відповідей — чудовий результат. Директора «Меркурія» засуджено, гроші повертаються до компанії. Справу закрито.`;
+        } else if (score >= 5) {
+          verdict = "Є підозрювані";
+          verdictClass = "good";
+          desc = `${score} з ${questions.length} правильних відповідей. Непоганий початок! Більшість схем ти розгадав. Аудитор продовжує розслідування — ще кілька перевірок і справу буде закрито.`;
+        } else {
+          verdict = "Справу закрито";
+          verdictClass = "tryagain";
+          desc = `${score} з ${questions.length} правильних відповідей. Директор ще на волі 😅 Але не здавайся — пройди тест ще раз і стань справжнім аудитором-детективом!`;
+        }
+
+        resultsDiv.innerHTML = `
+    <div class="verdict-stamp ${verdictClass}">${verdict}</div>
+    <div class="score-line">${score} / ${questions.length} правильних відповідей</div>
+    <div class="score-desc">${desc}</div>
+    <button class="restart-btn" onclick="location.reload()">↺ Почати спочатку</button>
+  `;
+        resultsDiv.classList.add("show");
+      }
+
+      init();
+    </script>
+  </body>
+</html>
